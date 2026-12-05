@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Контроль сроков годности — ООО «Торгсервис 54»</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <div class="header-bar">
+            <h1>Система контроля сроков годности при приёмке</h1>
+            <span>ООО «Торгсервис 54»</span>
+        </div>
+
+        <div class="grid">
+            <div class="panel">
+                <h2>Параметры проверяемой партии</h2>
+                <div class="field">
+                    <label>Наименование товара:</label>
+                    <input type="text" id="itemName" value="Сыр Российский 45% фасованный">
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label>Дата изготовления:</label>
+                        <input type="date" id="prodDate" value="2026-11-01">
+                    </div>
+                    <div class="field">
+                        <label>Годен до:</label>
+                        <input type="date" id="expDate" value="2027-01-30">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Минимальный порог приёмки (%):</label>
+                    <select id="minPercent">
+                        <option value="50">50% (Стандарт для бакалеи)</option>
+                        <option value="60" selected>60% (Молочная и мясная продукция)</option>
+                        <option value="70">70% (Скоропортящиеся товары)</option>
+                    </select>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-calc" onclick="checkShelfLife()">Рассчитать остаток</button>
+                    <button class="btn-add" onclick="addToJournal()">Добавить в акт приёмки</button>
+                </div>
+
+                <div class="status-box status-ok" id="statusBox">
+                    <div class="status-title" id="statusTitle">Приёмка разрешена</div>
+                    <p>Общий срок хранения: <strong id="totalDays">90 сут.</strong></p>
+                    <p>Осталось до конца срока: <strong id="leftDays">65 сут.</strong></p>
+                    <p>Остаточный ресурс: <strong id="percentLeft">72.2 %</strong></p>
+                    <p>Рекомендуемая дата уценки: <strong id="discountDate">25.01.2027</strong></p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Журнал проверенных позиций (смена)</h2>
+                    <button class="btn-clear" onclick="clearJournal()">Очистить список</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Товар</th>
+                            <th>Остаток (%)</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody id="journalBody">
+                        <tr>
+                            <td>Молоко пастеризованное 2.5%</td>
+                            <td>81.0%</td>
+                            <td><span class="badge badge-ok">Допущен</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
